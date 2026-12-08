@@ -58,19 +58,10 @@ jobs:
 
       - name: Check for pytest keyphrase in requirements.txt
         id: check-for-pytest
-    - name: Debug requirements file
-      run: |
-        pwd
-        ls -la requirements.txt
-        echo "--- content ---"
-        cat requirements.txt
-        echo "--- grep ---"
-        grep -c pytest requirements.txt || echo "grep 0"
-
         continue-on-error: true
         uses: skills/action-keyphrase-checker@v1
         with:
-          text-file: requirements.txt
+          text-file: ${{ github.workspace }}/requirements.txt
           keyphrase: pytest
 
       - name: Check if tests directory exists
