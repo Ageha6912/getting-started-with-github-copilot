@@ -56,6 +56,13 @@ jobs:
 
       # START: Check practical exercise
 
+      - name: Debug requirements file
+        run: |
+          pwd
+          ls -la
+          cat requirements.txt
+          grep -c pytest requirements.txt || echo "grep found 0"
+
       - name: Check for pytest keyphrase in requirements.txt
         id: check-for-pytest
         continue-on-error: true
